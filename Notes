@@ -1,0 +1,26 @@
+
+
+1. outside world
+
+2. enters route 53 - aws dns server. 
+
+3. enters cloudFront - CDN - for static data . 
+
+4. enter VPC
+VPC is like office space for google, aws , microsoft etc..  (Virtual private cloud)
+interbet gatweway enter
+
+
+5. publick subnet - load balancers
+  private subnet (ec2 instances and rdms and dynamo db) - internal with ec2 autoscaling. 
+
+complex harder data - RDS
+high volume, simpple lookafter fast access. -  dynamo Db sits outside VPC and can be accessed by VPC endpoints.. 
+
+any requests go to fifo queue  an then dynamo db locks seat for request if its still available.  so next request seat shows not-available. 
+
+Decoupling: architectural design where system components operate independently. Services interact via message queues prevents failures from cascading and allowing indentpendent scaling
+
+lambda works only where there is work.  Dynamo DB --------> SQS FIFO -----------> AWS lambda  -------> Email Delivery. -queue ---------> SES (this si not attached to VPC)
+clud watch - watching whole activity 
+secuirty groups, iam, cloudwatch and IAC
